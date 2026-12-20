@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX — Регистрация пилотов</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f19; color: #e2e8f0; line-height: 1.5; }
+        header { background: linear-gradient(135deg, #1e1b4b, #0f172a); border-bottom: 1px solid #1e293b; padding: 48px 20px; text-align: center; }
+        .badge { display: inline-block; padding: 4px 12px; font-size: 12px; font-weight: bold; color: #22d3ee; background: #083344; border: 1px solid #155e75; border-radius: 99px; margin-bottom: 14px; }
+        h1 { font-size: 40px; color: #fff; margin-bottom: 10px; letter-spacing: 2px; }
+        h1 span { color: #22d3ee; }
+        .subtitle { color: #94a3b8; max-width: 600px; margin: 0 auto 24px; font-size: 16px; }
+        .btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: bold; text-decoration: none; cursor: pointer; border: none; font-size: 15px; display: inline-block; }
+        .btn-primary { background: #06b6d4; color: #083344; }
+        .btn-primary:hover { background: #22d3ee; }
+        .btn-secondary { background: #1e293b; color: #fff; border: 1px solid #334155; }
+        .btn-secondary:hover { background: #334155; }
+        .full-btn { width: 100%; }
+        main { max-width: 960px; margin: 0 auto; padding: 36px 20px; display: flex; flex-direction: column; gap: 42px; }
+        h2 { font-size: 22px; color: #fff; border-left: 4px solid #22d3ee; padding-left: 12px; margin-bottom: 18px; }
+        .form-desc { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
+        .card { background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1f2937; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px 12px; background: #0b0f19; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 14px; }
+        input:focus { outline: none; border-color: #22d3ee; }
+        .full-width { grid-column: 1 / -1; }
+        .table-wrap { overflow-x: auto; background: #111827; border-radius: 12px; border: 1px solid #1f2937; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background: #0b0f19; color: #94a3b8; padding: 12px 14px; border-bottom: 1px solid #1f2937; font-size: 12px; text-transform: uppercase; }
+        td { padding: 12px 14px; border-bottom: 1px solid #1f2937; }
+        footer { text-align: center; padding: 28px; color: #64748b; font-size: 13px; border-top: 1px solid #1e293b; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">1 • Официальная регистрация</span>
+        <h1><span>VORTEX</span></h1>
+        <p class="subtitle">
+            Хронометраж на базе RotorHazard.<br>
+            Дата и время: <strong>1</strong> • Локация: <strong>1</strong>
+        </p>
+        <div class="btn-group">
+            <a href="#register" class="btn btn-primary">Зарегистрироваться</a>
+            <a href="rules.html" class="btn btn-secondary">Читать регламент</a>
+            <a href="bracket.html" class="btn btn-secondary">Турнирная сетка</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="register" class="card">
+            <h2>Регистрация пилота</h2>
+            <p class="form-desc">Заполните данные для участия в гонке.</p>
+            <form id="regForm" class="form-grid">
+                <div>
+                    <label>Позывной (Никнейм) *</label>
+                    <input type="text" id="callsign" required placeholder="Falcon_FPV">
+                </div>
+                <div>
+                    <label>Имя *</label>
+                    <input type="text" id="firstName" required placeholder="Иван">
+                </div>
+                <div>
+                    <label>Фамилия *</label>
+                    <input type="text" id="lastName" required placeholder="Иванов">
+                </div>
+                <div class="full-width">
+                    <button type="submit" class="btn btn-primary full-btn">Подать заявку на участие</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="pilots">
+            <h2>Зарегистрированные пилоты (<span id="pilotCount">0</span>)</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Позывной</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pilotsTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>VORTEX • Организатор: 1 • Хронометраж RotorHazard</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
