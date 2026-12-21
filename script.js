@@ -1,4 +1,6 @@
-var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWOJQOHs_MIciK8m84VHTuRClUhysSzCKtIbxZkZP-MQQYDf_TBwmSFTf3U1T5FR3s/exec';
+var PART_1 = 'https://google.com';
+var PART_2 = 'AKfycbwWOJQOHs_MIciK8m84VHTuRClUhysSzCKtIbxZkZP-MQQYDf_TBwmSFTf3U1T5FR3s/exec';
+var SCRIPT_URL = PART_1 + PART_2;
 
 var modal = document.getElementById('visitModal');
 var userLabel = document.getElementById('currentUser');
