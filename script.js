@@ -1,52 +1,57 @@
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwWOJQOHs_MIciK8m84VHTuRClUhysSzCKtIbxZkZP-MQQYDf_TBwmSFTf3U1T5FR3s/exec';
 
-var tbody = document.getElementById('pilotsTable');
-var countSpan = document.getElementById('pilotCount');
-var form = document.getElementById('regForm');
-var submitBtn = form.querySelector('button[type="submit"]');
+var modal = document.getElementById('visitModal');
+var userLabel = document.getElementById('currentUser');
+var savedUser = JSON.parse(localStorage.getItem('vortex_visitor') || 'null');
 
-function loadPilots() {
-    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8; padding:20px;">Загрузка списка пилотов...</td></tr>';
+function sendVisit(callsign, tg) {
+    fetch(SCRIPT_URL + '?action=visit&callsign=' + encodeURIComponent(callsign) + '&telegram=' + encodeURIComponent(tg), { mode: 'no-cors' });
+}
+
+if (savedUser && savedUser.callsign) {
+    userLabel.textContent = savedUser.callsign;
+    sendVisit(savedUser.callsign, savedUser.telegram);
+} else {
+    modal.style.display = 'flex';
+}
+
+document.getElementById('changeUserBtn').onclick = function() {
+    modal.style.display = 'flex';
+};
+
+document.getElementById('visitForm').onsubmit = function(e) {
+    e.preventDefault();
+    var c = document.getElementById('vCallsign').value.trim();
+    var t = document.getElementById('vTelegram').value.trim();
+    localStorage.setItem('vortex_visitor', JSON.stringify({ callsign: c, telegram: t }));
+    userLabel.textContent = c;
+    modal.style.display = 'none';
+    sendVisit(c, t);
+};
+
+function loadApprovedPilots() {
+    var tbody = document.getElementById('pilotsTable');
+    var countSpan = document.getElementById('pilotCount');
+
     fetch(SCRIPT_URL)
-        .then(function(res) { return res.json(); })
-        .then(function(pilots) {
-            countSpan.textContent = pilots.length;
+        .then(function(r) { return r.json(); })
+        .then(function(list) {
+            countSpan.textContent = list.length;
             tbody.innerHTML = '';
-            if (pilots.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b; padding:24px;">Пока нет заявок. Стань первым пилотом!</td></tr>';
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b; padding:24px;">Организатор пока формирует список участников...</td></tr>';
                 return;
             }
-            for (var i = 0; i < pilots.length; i++) {
+            for (var i = 0; i < list.length; i++) {
                 var row = tbody.insertRow();
                 row.insertCell().textContent = i + 1;
-
-                var cCallsign = row.insertCell();
+                var cName = row.insertCell();
                 var strong = document.createElement('strong');
-                strong.textContent = pilots[i].callsign;
-                cCallsign.appendChild(strong);
-
-                row.insertCell().textContent = 'Подтверждён';
+                strong.textContent = list[i].callsign;
+                cName.appendChild(strong);
+                row.insertCell().textContent = list[i].role;
             }
         });
 }
 
-form.onsubmit = function(e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправка заявки...';
-
-    var c = encodeURIComponent(document.getElementById('callsign').value.trim());
-    var f = encodeURIComponent(document.getElementById('firstName').value.trim());
-    var l = encodeURIComponent(document.getElementById('lastName').value.trim());
-
-    fetch(SCRIPT_URL + '?action=add&callsign=' + c + '&firstName=' + f + '&lastName=' + l, { mode: 'no-cors' })
-        .then(function() {
-            form.reset();
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Подать заявку на участие';
-            alert('Заявка принята!');
-            setTimeout(loadPilots, 1500);
-        });
-};
-
-loadPilots();
+loadApprovedPilots();
