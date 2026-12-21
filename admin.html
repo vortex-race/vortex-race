@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX — Управление посетителями</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #0b0f19; color: #e2e8f0; padding: 20px; }
+        .wrap { max-width: 1000px; margin: 0 auto; }
+        .card { background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1f2937; }
+        h1, h2 { color: #22d3ee; margin-bottom: 16px; }
+        input { padding: 10px 12px; background: #0b0f19; border: 1px solid #334155; border-radius: 8px; color: #fff; width: 100%; }
+        .btn { padding: 8px 14px; border-radius: 6px; font-weight: bold; border: none; cursor: pointer; font-size: 13px; }
+        .btn-main { background: #06b6d4; color: #083344; padding: 10px 20px; font-size: 14px; }
+        .btn-pilot { background: #065f46; color: #a7f3d0; }
+        .btn-adm { background: #1e3a8a; color: #bfdbfe; }
+        .btn-guest { background: #374151; color: #d1d5db; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+        th, td { padding: 10px; border-bottom: 1px solid #1f2937; text-align: left; }
+        th { color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div id="loginBox" class="card" style="max-width:380px; margin: 50px auto; display:flex; flex-direction:column; gap:12px;">
+        <h1>Вход для админа</h1>
+        <input type="password" id="admCode" placeholder="Ваш секретный код доступа">
+        <button class="btn btn-main" id="btnLogin">Войти</button>
+        <a href="index.html" style="color:#64748b; font-size:13px; text-align:center;">← На главную</a>
+    </div>
+
+    <div id="panelBox" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2>Все посетители сайта (Telegram виден только вам)</h2>
+            <a href="index.html" class="btn btn-main" style="text-decoration:none;">← На сайт</a>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Позывной</th>
+                        <th>Telegram</th>
+                        <th>Текущая роль</th>
+                        <th>Был на сайте</th>
+                        <th>Выдать права</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
